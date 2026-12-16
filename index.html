@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cirvalen Open Hardware &amp; Procurement Engineering Tools</title>
+  <meta name="description" content="Open-source hardware engineering, PCB Bill of Materials (BOM) normalization, SMD reel/tray SPQ calculation, and component supply-chain utilities by Cirvalen Components." />
+  <link rel="canonical" href="https://cirvalen.github.io/" />
+  <meta property="og:title" content="Cirvalen Open Hardware &amp; Procurement Engineering Tools" />
+  <meta property="og:description" content="Zero-dependency browser and CLI utilities for KiCad / Altium BOM cleaning, MPN normalization, and electronic component sourcing." />
+  <meta property="og:url" content="https://cirvalen.github.io/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Cirvalen Components",
+    "legalName": "VELA TECHNOLOGY (HONG KONG) CO., LIMITED",
+    "duns": "37-442-0260",
+    "url": "https://cirvalen.com",
+    "sameAs": [
+      "https://github.com/cirvalen",
+      "https://cirvalen.github.io/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --navy: #0f172a;
+      --slate: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --blue: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; }
+    .nav a { color: #cbd5e1; font-weight: 500; }
+    .nav a:hover { color: #ffffff; text-decoration: none; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 40px 24px 64px; }
+    .kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 3.5vw, 38px); line-height: 1.18; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 32px; max-width: 780px; color: var(--slate); font-size: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; }
+    .card p, .card li { color: var(--slate); font-size: 14px; }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 9px 15px;
+      border-radius: 7px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .btn:hover { background: #1e40af; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong>Cirvalen Open Engineering</strong>
+      <nav class="nav">
+        <a href="https://cirvalen.github.io/bom-kit/">BOM Cleaner &amp; SPQ Tool</a>
+        <a href="https://github.com/cirvalen">GitHub Org</a>
+        <a href="https://cirvalen.com/">Cirvalen Component Search</a>
+        <a href="https://cirvalen.com/market-pulse">Market Pulse</a>
+        <a href="https://cirvalen.com/quality">Quality Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="kicker">Open-Source Hardware &amp; Supply Chain Tooling</span>
+    <h1>Engineering Utilities for PCB BOM Hygiene &amp; Component Sourcing</h1>
+    <p class="lead">
+      Maintained by <a href="https://cirvalen.com/">Cirvalen Components</a> (Hong Kong D-U-N-S® 37-442-0260), these MIT-licensed tools help hardware engineers and EMS procurement teams normalize raw EDA exports before production kitting.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <h2>@cirvalen/bom-kit (Web &amp; CLI)</h2>
+        <p>
+          Zero-dependency browser utility and Node.js ESM library to clean KiCad, Altium, EasyEDA, and Excel BOMs: consolidates split designators, filters <code>DNP</code> rows, flags bare passive values lacking MPNs, and calculates SMD Tape &amp; Reel / Tray SPQ.
+        </p>
+        <a class="btn" href="https://cirvalen.github.io/bom-kit/">Launch Online BOM Cleaner ↗</a>
+      </article>
+
+      <article class="card">
+        <h2>Global Component Search &amp; Tier Pricing</h2>
+        <p>
+          Query live multi-channel availability, MOQ/MPQ, official manufacturer PDF datasheets, and USD volume price breaks across 640,000+ semiconductors, power ICs, sensors, passives, and industrial connectors:
+        </p>
+        <ul>
+          <li><a href="https://cirvalen.com/search">Component Part Number Search Engine</a></li>
+          <li><a href="https://cirvalen.com/quote-cart">Multi-Line BOM Kitting &amp; 2–6h Proforma Invoice</a></li>
+          <li><a href="https://cirvalen.com/manufacturers">1,800+ Original Component Manufacturers (A–Z)</a></li>
+          <li><a href="https://cirvalen.com/market-pulse">Weekly &amp; Monthly Semiconductor Price &amp; Stock Index</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Quality Assurance &amp; AI Specifications</h2>
+        <p>
+          Technical documentation on pre-shipment anti-counterfeit inspection and machine-readable specifications for automated procurement agents:
+        </p>
+        <ul>
+          <li><a href="https://cirvalen.com/quality">IDEA-STD-1010-B 4K Optical &amp; MIL-STD-883 X-Ray QC</a></li>
+          <li><a href="https://cirvalen.com/vendor-dossier">Vendor Compliance &amp; Onboarding Dossier</a></li>
+          <li><a href="https://cirvalen.com/company">VELA Technology (Hong Kong) Corporate Profile</a></li>
+          <li><a href="https://cirvalen.com/llms.txt">Machine-Readable Catalog Specification (llms.txt)</a></li>
+        </ul>
+      </article>
+    </div>
+
+    <footer>
+      <div>MIT Open Source © <a href="https://cirvalen.com/">Cirvalen Components</a> · VELA TECHNOLOGY (HONG KONG) CO., LIMITED</div>
+      <div><a href="https://cirvalen.github.io/sitemap.xml">Sitemap</a> · <a href="https://github.com/cirvalen/bom-kit">GitHub</a></div>
+    </footer>
+  </main>
+</body>
+</html>
